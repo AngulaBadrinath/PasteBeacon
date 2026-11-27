@@ -1,0 +1,32 @@
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+
+# Environment & secrets (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+tsconfig.tsbuildinfo
+
+# Testing & Playwright artifacts
+playwright-report/
+test-results/
+blob-report/
+.vitest/
+
+# Drizzle / local temp DB
+*.sqlite
+*.db
+
+# Vercel & IDE / OS files
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

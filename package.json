@@ -1,0 +1,49 @@
+{
+  "name": "pastebeacon",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Developer content-sharing platform with atomic view-limit controls, TTL expiration, and PostgreSQL persistence.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit tests/contract",
+    "test:watch": "vitest tests/unit tests/contract",
+    "test:coverage": "vitest run tests/unit tests/contract --coverage",
+    "test:db": "node --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run tests/integration --no-file-parallelism",
+    "test:e2e": "node --env-file-if-exists=.env.local ./node_modules/@playwright/test/cli.js test",
+    "test:all": "npm run test && npm run test:db && npm run test:e2e",
+    "db:check": "node --env-file-if-exists=.env.local ./node_modules/tsx/dist/cli.mjs scripts/db-check.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env.local ./node_modules/tsx/dist/cli.mjs scripts/migrate.ts"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.81.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.4.6",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

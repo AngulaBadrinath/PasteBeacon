@@ -1,0 +1,34 @@
+# Research Sources & Verification Log
+
+**Research Date:** 2026-11-27  
+**Scope:** Competing developer paste/snippet platforms, editor libraries, and serverless infrastructure pricing/limits for PasteBeacon (`v0.1.0`).  
+**Verification Policy:** All external factual claims in `docs/research/*` and `docs/operations/*` map to the primary documentation or authoritative references listed below. Where exact figures are vendor-configurable or omitted in public documentation, that omission is stated explicitly rather than estimated.
+
+## 1. Competing Products & Primary References
+
+| Source ID | Product / Subject | URL | Accessed Date | What Was Verified |
+| :--- | :--- | :--- | :--- | :--- |
+| `SRC-01` | Pastebin.com API Documentation | https://pastebin.com/doc_api | 2026-11-27 | Legacy form-encoded POST API (`api_dev_key`, `api_user_key`), `api_paste_expire_date` values (`N`, `10M`, `1H`, `1D`, `1W`, `2W`, `1M`, `6M`, `1Y`), free-account caps on private (10) and unlisted (25) pastes, size limit errors. |
+| `SRC-02` | Pastebin.com FAQ | https://pastebin.com/faq | 2026-11-27 | Account tiers (Free vs. PRO), retention options, removal of public scraping API for abuse mitigation, raw paste access rules. |
+| `SRC-03` | GitHub Docs — Gists REST API | https://docs.github.com/en/rest/gists/gists | 2026-11-27 | REST endpoints for gists and commits (`GET /gists/{gist_id}/commits`, `GET /gists/{gist_id}/{sha}`), 1 MB per-file API payload truncation (`truncated: true` + `raw_url`), 300-file truncation, unauthenticated (60 req/hr) vs. authenticated (5,000 req/hr) rate limits. |
+| `SRC-04` | GitHub Docs — Creating Gists | https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists | 2026-11-27 | Public vs. Secret gist semantics (Secret gists are unlisted, not private/encrypted; anyone with URL can view), inability to downgrade a public gist back to secret, Git-backed revision history, Web UI 25 MB / Git 100 MB per-file limits, secret scanning alerts on gists. |
+| `SRC-05` | PrivateBin Official Site | https://privatebin.info/ | 2026-11-27 | Zero-knowledge browser-side AES-256-GCM encryption, URL fragment (`#key`) never sent to server, optional password layer, burn-after-reading with crawler/unfurler confirmation prompt (v1.7.0+), self-hosting model. |
+| `SRC-06` | PrivateBin Encryption & Security Architecture Wiki | https://github.com/PrivateBin/PrivateBin/wiki/Encryption | 2026-11-27 | Client-side key handling, threat model assumptions (trusted server delivering JS, server metadata visibility such as IP/timestamp/size, HTTPS/HSTS requirements, local input CVEs such as CVE-2025-64711). |
+| `SRC-07` | GitLab Docs — Snippets | https://docs.gitlab.com/user/snippets/ | 2026-11-27 | Personal vs. Project snippets, visibility levels (`private`, `public`, legacy `internal`), project visibility overriding snippet visibility, Git-backed versioning (`master` branch auto-commits), 10-file max, 50 MB default size limit, no Git LFS or Git tags. |
+| `SRC-08` | GitLab Docs — Snippets REST API | https://docs.gitlab.com/api/snippets/ | 2026-11-27 | `/snippets` and `/projects/:id/snippets` CRUD endpoints, `http_url_to_repo` / `ssh_url_to_repo`, namespace storage quota accounting. |
+| `SRC-09` | Hastebin (`toptal/haste-server`) | https://github.com/toptal/haste-server | 2026-11-27 | Minimalist Node.js pastebin, modular storage adapters (filesystem, Redis, custom DBs), default `maxLength` DoS guard (~400k chars typical), lack of native auth/ACLs, lack of automatic expiration on baseline filesystem mode, horizontal scaling limits on local disk. |
+| `SRC-10` | MicroBin (Open-Source Rust Pastebin) | https://github.com/szabodanika/microbin | 2026-11-27 | Single-binary Rust server, text/URL/file sharing, server-side and client-side AES-256 modes, postbox mode, animal-name URL slugs, configurable file-size/retention flags. |
+| `SRC-11` | dpaste / rentry.co Reference Docs | https://dpaste.org/ / https://rentry.co/ | 2026-11-27 | dpaste: minimalist ephemeral log/code sharing with curl-friendly POST API and auto-expiry. rentry.co: anonymous Markdown publishing with user-chosen edit codes and rendered HTML output without formal accounts. |
+
+## 2. Technology, Editor & Infrastructure References
+
+| Source ID | Technology / Platform | URL | Accessed Date | What Was Verified |
+| :--- | :--- | :--- | :--- | :--- |
+| `SRC-12` | CodeMirror 6 Official Documentation | https://codemirror.net/ | 2026-11-27 | Modular tree-shakable architecture, mobile/touch support, built-in accessibility/ARIA model, functional state updates. |
+| `SRC-13` | Monaco Editor vs. CodeMirror 6 Comparisons | https://github.com/codemirror/dev / https://microsoft.github.io/monaco-editor/ | 2026-11-27 | Typical gzipped sizes (~30–50 KB modular CodeMirror 6 core + syntax vs. ~1.5–2 MB+ monolithic Monaco), mobile touch limitations in Monaco, multi-instance overhead. |
+| `SRC-14` | Neon PostgreSQL Plans & Limits | https://neon.com/docs/introduction/plans | 2026-11-27 | Free tier (no credit card): up to 100 projects, 1 GB storage/project, 100 CU-hours/month (scales up to 2 CU), 5-minute scale-to-zero auto-suspend, 10 branches/project, 5 GB egress, 6-hour restore history; PgBouncer pooled connection requirement for serverless. |
+| `SRC-15` | Vercel Limits & Hobby Plan | https://vercel.com/docs/limits | 2026-11-27 | Hobby plan (non-commercial personal use): 1,000,000 function invocations/mo, 4 CPU-hours active CPU, 360 GB-hours provisioned memory, up to 300s max duration via Fluid Compute (120s proxied limit), 100 GB Fast Data Transfer, 10 GB Fast Origin Transfer, 100 deployments/day, 2 daily cron jobs. |
+| `SRC-16` | Upstash Redis Pricing & Limits | https://upstash.com/docs/redis/overall/pricing | 2026-11-27 | Free tier: $0/mo, 250 MB storage, 500,000 commands/month, 10 GB bandwidth/mo, 1 free DB; PAYG ($0.20 / 100k commands); Fixed plans from $10/mo. |
+| `SRC-17` | Drizzle ORM Migrations & Neon Serverless | https://orm.drizzle.team/docs/migrations | 2026-11-27 | `drizzle-kit generate` + programmatic `migrate()`, risk of concurrent cold-start migrations in serverless vs. build/CI/idempotent lock-guarded bootstrap, HTTP driver (`@neondatabase/serverless`) suitability. |
+| `SRC-18` | Aganitha Take-Home Assignment: Pastebin-Lite | https://drive.google.com/file/d/1SeTKPj3Luqeo4gCmKba9WmcYjmrtpAq7/view | 2026-11-27 | Authoritative 6-page P0 specification: routes, payloads, view-limit semantics, `TEST_MODE=1` + `x-test-now-ms`, persistence, repository checks. |
+| `SRC-19` | Google Antigravity Docs (Rules, Skills, Subagents) | https://antigravity.google/docs/customization-discovery | 2026-11-27 | Workspace discovery paths (`.agents/agents/*.md`, `.agents/rules/*.md`, `.agents/skills/*/SKILL.md`, root `AGENTS.md`), flat scan depth, YAML frontmatter schemas. |
