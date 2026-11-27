@@ -20,7 +20,7 @@
 ## Local vs. Production Requirements & Build Safety
 - **Local Development (`.env.local`):** Copy `.env.example` to `.env.local` and provide `DATABASE_URL` (and optionally `DATABASE_URL_UNPOOLED` for direct migration CLI execution). Next.js loads `.env.local` automatically, and database/E2E CLI scripts (`db:check`, `db:migrate`, `test:db`, `test:e2e`, `test:all`) load it via Node.js `--env-file-if-exists=.env.local`.
 - **CI & Shell Precedence:** Shell- or CI-injected environment variables always take precedence over `.env.local`, and `--env-file-if-exists=.env.local` succeeds cleanly in CI when `.env.local` does not exist.
-- **Production (Vercel):** Set `DATABASE_URL` (server-only, Production + Preview scopes). Do **not** set `TEST_MODE=1` in production.
+- **Production (Vercel):** Set `DATABASE_URL` (server-only, Production scope). Do **not** set `TEST_MODE=1` in production, and do not share Production database credentials with untrusted Preview deployments without a separate Neon branch.
 - **Build-Time Safety:** `src/config/env.ts` validates server env vars lazily at runtime—`next build` never crashes simply because `DATABASE_URL` is absent in the build environment.
 
 ## Security Rules

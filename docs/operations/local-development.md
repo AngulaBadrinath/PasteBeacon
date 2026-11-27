@@ -1,7 +1,7 @@
 # Local Development Guide
 
 **Version:** 0.2.0 (Prompt 02 — Scaffold & Database Foundation)  
-**Platform Notes:** Commands below are verified for Windows 11 PowerShell (`c:\PasteBeacon`).
+**Platform Notes:** Commands below are verified for Windows 11 PowerShell inside the repository root.
 
 ---
 

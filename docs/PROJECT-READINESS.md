@@ -1,8 +1,8 @@
 # PasteBeacon Project Readiness Report
 
-**Version:** 0.2.0 (Prompt 04 — Live Neon PostgreSQL Validation & P0 Release Gate)  
+**Version:** 0.2.0 (P0 Deployed & Verified)
 **Assessment Date:** 2026-11-27  
-**Release Decision:** `P0 VERIFIED — READY FOR DEPLOYMENT` *(Local live Neon validation, concurrency, and DB-backed E2E complete; Vercel live deployment smoke checks run upon deployment)*
+**Release Decision:** `P0 DEPLOYED — PRODUCTION VERIFIED` *(Live Vercel deployment at `https://pastebeacon.vercel.app/`, GitHub CI on `AngulaBadrinath/PasteBeacon`, and Prompt 04 local live-Neon validation all verified)*
 
 ---
 
@@ -22,7 +22,8 @@
 | `npm run test:db` | **Verified against live PostgreSQL** | `3` files, `13/13` tests passed (`0` skipped) including 25-req concurrency & `TEST_MODE=1` |
 | `npm run test:e2e` | **Verified through browser E2E** | `3/3` Playwright Chromium tests passed (`0` skipped) against `next start` + live Neon |
 | `npm run build` | **Verified** | Production Next.js build succeeds cleanly |
-| Live Vercel Deployment (`REQ-REPO-005`) | **Not verified (Deferred)** | Deployment prohibited until authorized; ready for deployment phase |
+| GitHub Actions CI (`AngulaBadrinath/PasteBeacon`) | **Verified** | Node 22 `ci.yml` runs [`45920768191`](https://github.com/AngulaBadrinath/PasteBeacon/actions/runs/45920768191) and [`45921965710`](https://github.com/AngulaBadrinath/PasteBeacon/actions/runs/45921965710) succeeded |
+| Live Vercel Deployment (`REQ-REPO-005`) | **Verified through production HTTP & browser checks** | `https://pastebeacon.vercel.app/` (`/`, `/api/healthz` `{"ok":true}`, paste create/view/consume/404, Chromium XSS check, security headers) |
 
 ## 3. Operational Limitations Documented
 - **Parallel Worker Saturation on Neon Free Tier:** Running multiple Vitest integration files concurrently (`75+` simultaneous remote TLS/HTTP calls) caused transient `503` connection errors on Neon's Free Tier HTTP endpoint. Running integration files sequentially (`--no-file-parallelism` in `test:db`) while keeping 25 concurrent requests inside each concurrency test eliminates test-runner self-contention.

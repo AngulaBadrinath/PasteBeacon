@@ -1,7 +1,7 @@
 # Technical Walkthrough & Architecture Defense (Interview Reference)
 
 **Version:** 0.2.0 (P0 Core Implemented)  
-**Purpose:** Concise, evidence-backed engineering explanation of PasteBeacon's implemented architecture, trade-offs, and invariants. *(Update with live deployed latency timings once `DATABASE_URL` and Vercel deployment are configured.)*
+**Purpose:** Concise, evidence-backed engineering explanation of PasteBeacon's implemented architecture, trade-offs, and invariants (`https://pastebeacon.vercel.app/` | `https://github.com/AngulaBadrinath/PasteBeacon`).
 
 ---
 

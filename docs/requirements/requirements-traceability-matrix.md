@@ -31,4 +31,4 @@
 | `REQ-REPO-002` | PDF p.6 | P0 | `ADR-0001` | `src/` + `package.json` | `TC-P0-24` | Complete Next.js + Drizzle P0 application source | `Verified (Unit/Contract)` |
 | `REQ-REPO-003` | PDF p.6 | P0 | `ADR-0002` | Static scan across `src/`, `scripts/`, `tests/` | `TC-P0-24` | Verified `0` `http(s)://localhost` URLs | `Verified (Unit/Contract)` |
 | `REQ-REPO-004` | PDF p.6 | P0 | `ADR-0012` | `package.json`, `README.md` | `TC-P0-22` | `npm install`, `npm run build`, `npm run start` verified | `Verified (Browser E2E)` |
-| `REQ-REPO-005` | PDF p.1,5 | P0 | `ADR-0012` | Local Git (`main`); Vercel & GitHub remote deferred | `TC-P0-21` | Not yet deployed or pushed per Prompt 04 stop conditions | `Not Verified` |
+| `REQ-REPO-005` | PDF p.1,5 | P0 | `ADR-0012` | Public GitHub (`AngulaBadrinath/PasteBeacon`, `main`) & Vercel (`https://pastebeacon.vercel.app/`) | `TC-P0-21` | Live production `/api/healthz`, `/` homepage, paste workflow, security headers, and GitHub CI runs verified | `Verified (Browser E2E)` |

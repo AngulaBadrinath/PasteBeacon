@@ -1,7 +1,7 @@
 # PasteBeacon — Product Requirements Document (PRD)
 
 **Version:** 0.2.0 (P0 Core Implemented)  
-**Status:** P0 Core Implementation Complete (Pending live Neon PostgreSQL `DATABASE_URL` integration/deployment verification)  
+**Status:** P0 Implemented & Deployed (`https://pastebeacon.vercel.app/` verified via live production checks)
 **Owner:** Principal Product & Architecture Agent  
 **Tagline:** *"Share snippets. Control access. Leave no clutter."*
 
