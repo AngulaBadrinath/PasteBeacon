@@ -11,7 +11,7 @@
 - Required environment variables configured in Vercel (Production + Preview scopes).
 
 ## 2. Automated Schema Provisioning (Zero Manual Shell Access)
-1. During build/CI (`npm run db:migrate` via `scripts/migrate.ts`), Drizzle applies versioned SQL migrations from `src/db/migrations/` if `DATABASE_URL` (or `DATABASE_URL_UNPOOLED`) is present. If `DATABASE_URL` is absent during `next build`, the build completes cleanly without crashing.
+1. Database schema migrations (`npm run db:migrate` via `scripts/migrate.ts`) are executed explicitly against the target Neon database prior to production traffic (`next build` and CI do **not** implicitly mutate the database).
 2. On first runtime request to any DB-backed endpoint, `ensureSchemaReady()` (`src/db/bootstrap.ts`) checks `to_regclass('public.pastes')` once per warm isolate and, only if missing, creates the P0 schema inside a single atomic `sql.transaction([...])` guarded by `pg_advisory_xact_lock` (`ADR-0006`)—no session locks are held across HTTP requests.
 3. **No SSH or manual `psql` command is ever required after deployment.**
 

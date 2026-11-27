@@ -1,6 +1,6 @@
 # PasteBeacon Project Readiness Report
 
-**Version:** 0.3.0 (Prompt 04 — Live Neon PostgreSQL Validation & P0 Release Gate)  
+**Version:** 0.2.0 (Prompt 04 — Live Neon PostgreSQL Validation & P0 Release Gate)  
 **Assessment Date:** 2026-11-27  
 **Release Decision:** `P0 VERIFIED — READY FOR DEPLOYMENT` *(Local live Neon validation, concurrency, and DB-backed E2E complete; Vercel live deployment smoke checks run upon deployment)*
 

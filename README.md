@@ -38,7 +38,7 @@ PasteBeacon is structured as a layered **modular monolith** (`ADR-0001`):
 
 ---
 
-## Current Implementation Status (`v0.3.0 — P0 Verified Against Live Neon PostgreSQL`)
+## Current Implementation Status (`v0.2.0 — P0 Verified Against Live Neon PostgreSQL`)
 
 | Component | Status | Notes |
 | :--- | :--- | :--- |
@@ -82,7 +82,7 @@ PasteBeacon is structured as a layered **modular monolith** (`ADR-0001`):
    npm run db:generate  # Generate Drizzle SQL migrations from src/db/schema/
    npm run db:migrate   # Apply Drizzle migrations (uses DATABASE_URL_UNPOOLED ?? DATABASE_URL)
    ```
-   *Zero-shell deployment safety:* `scripts/migrate.ts` runs versioned Drizzle migrations during CI/build when a database URL is configured, and `ensureSchemaReady()` (`src/db/bootstrap.ts`) provides an idempotent `pg_advisory_xact_lock` single-transaction fallback if pointed at an unprovisioned database at runtime.
+   *Zero-shell deployment safety:* `package.json` keeps `"build": "next build"` cleanly decoupled from database mutations and provides `npm run db:migrate` (`scripts/migrate.ts`) as an explicit migration command (it does **not** run automatically inside `next build` or `.github/workflows/ci.yml`). At runtime, `ensureSchemaReady()` (`src/db/bootstrap.ts`) provides an idempotent `pg_advisory_xact_lock` single-transaction fallback if pointed at an unprovisioned database.
 4. **Start the development server (port `3000`):**
    ```powershell
    npm run dev

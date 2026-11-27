@@ -1,6 +1,6 @@
 # Concurrency & Load Testing Plan & Results
 
-**Version:** 0.3.0 (Prompt 04 — Verified Against Live Neon PostgreSQL)
+**Version:** 0.2.0 (Prompt 04 — Verified Against Live Neon PostgreSQL)
 
 ---
 

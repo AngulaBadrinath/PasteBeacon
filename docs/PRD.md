@@ -1,6 +1,6 @@
 # PasteBeacon — Product Requirements Document (PRD)
 
-**Version:** 0.3.0 (P0 Core Implemented)  
+**Version:** 0.2.0 (P0 Core Implemented)  
 **Status:** P0 Core Implementation Complete (Pending live Neon PostgreSQL `DATABASE_URL` integration/deployment verification)  
 **Owner:** Principal Product & Architecture Agent  
 **Tagline:** *"Share snippets. Control access. Leave no clutter."*

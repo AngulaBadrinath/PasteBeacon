@@ -9,7 +9,7 @@
 
 ## Decision
 Adopt a **two-layer zero-shell strategy** (`docs/architecture/migration-and-bootstrap.md`):
-1. **Versioned Drizzle Migrations (`src/db/migrations/` + `scripts/migrate.ts`):** Run `drizzle-orm/neon-http/migrator` during build/CI when `DATABASE_URL` is configured (skipping gracefully when absent so builds without DB credentials succeed).
+1. **Versioned Drizzle Migrations (`src/db/migrations/` + `scripts/migrate.ts`):** Run `drizzle-orm/neon-http/migrator` explicitly via `npm run db:migrate` (kept decoupled from `next build` and `.github/workflows/ci.yml` so builds never mutate production schemas implicitly).
 2. **Idempotent Transactional Runtime Readiness (`src/db/bootstrap.ts`):** On first isolate DB access, check `to_regclass('public.pastes')`; only if missing, execute a single atomic HTTP batch transaction (`sql.transaction([...])`) containing `SELECT pg_advisory_xact_lock(...)` followed by `CREATE TABLE IF NOT EXISTS pastes (...)` and `CREATE INDEX IF NOT EXISTS ...`. Transaction-level advisory locks automatically release on commit/rollback—zero session lock leaks across serverless requests.
 
 ## Alternatives Considered

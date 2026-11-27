@@ -19,12 +19,12 @@ At the same time, **requiring an evaluator or operator to manually run `drizzle-
 
 ## 2. Two-Layer Zero-Shell Strategy (Build/CI Migration + Transactional Runtime Guard)
 
-PasteBeacon resolves all constraints by combining **Layer 1 (Build/CI Versioned Migration)** with **Layer 2 (Idempotent Transactional Runtime Readiness)**:
+PasteBeacon resolves all constraints by combining **Layer 1 (Explicit Versioned Drizzle Migrations)** with **Layer 2 (Idempotent Transactional Runtime Readiness)**:
 
-### Layer 1: Automated Build / CI Migration (`scripts/migrate.ts`)
-- Drizzle schema lives in `src/db/schema/pastes.ts` and version-controlled SQL migrations live in `src/db/migrations/` (generated via `npx drizzle-kit generate`).
-- `scripts/migrate.ts` runs `drizzle-orm/neon-http/migrator` (`migrate()`) during CI or Vercel build **when `DATABASE_URL` (or `DATABASE_URL_UNPOOLED`) is configured**.
-- If `DATABASE_URL` is absent during `next build` (e.g., local build check or CI static validation), `scripts/migrate.ts` exits cleanly without failing the build.
+### Layer 1: Explicit Versioned Drizzle Migration (`npm run db:migrate` -> `scripts/migrate.ts`)
+- Drizzle schema lives in `src/db/schema/pastes.ts` and version-controlled SQL migrations live in `src/db/migrations/` (generated via `npm run db:generate` / `drizzle-kit generate`).
+- `npm run db:migrate` runs `scripts/migrate.ts` (`drizzle-orm/neon-http/migrator`) explicitly against `DATABASE_URL_UNPOOLED ?? DATABASE_URL` with `--env-file-if-exists=.env.local`.
+- Migrations do **not** run silently inside `npm run build` (`next build`) or `.github/workflows/ci.yml`, keeping static builds and Vercel builds decoupled from database mutations.
 
 ### Layer 2: Idempotent Runtime Self-Bootstrap (`src/db/bootstrap.ts`)
 If a fresh empty Neon database is connected at runtime without build-time migrations having run:

@@ -1,6 +1,6 @@
 # Request Lifecycle Architecture
 
-**Version:** 0.3.0 (Prompt 03 — P0 Core Implemented)
+**Version:** 0.2.0 (Prompt 03 — P0 Core Implemented)
 
 ---
 

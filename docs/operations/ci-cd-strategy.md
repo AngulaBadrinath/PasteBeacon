@@ -4,19 +4,14 @@
 
 ---
 
-## 1. Pull Request Pipeline (`.github/workflows/ci.yml`)
+## 1. Pull Request & Main Branch Pipeline (`.github/workflows/ci.yml`)
 Runs automatically on every PR and push to `main`:
-1. **Checkout & Node Setup:** Node `22.x` (`npm ci` deterministic install).
-2. **Repository Hygiene Gate:** Verify no hardcoded `http://localhost` / `https://localhost` in `src/`, verify no `.env` or secret patterns committed, verify `README.md` exists.
-3. **Static Quality:** `npm run lint` (ESLint) + `npm run typecheck` (`tsc --noEmit`).
-4. **Unit & Contract Tests:** `npm run test:unit` + `npm run test:integration` (against ephemeral Postgres service container in GitHub Actions or Neon test branch with `TEST_MODE=1`).
-5. **Production Build Validation:** `npm run build` (`next build`).
-6. **Playwright E2E, XSS & A11y Gate:** Start built Next.js server against test Postgres, run Playwright E2E + XSS + `@axe-core/playwright` + concurrency tests.
+1. **Checkout & Node Setup:** Node `22` (`npm ci` deterministic install).
+2. **Static Quality:** `npm run typecheck` (`tsc --noEmit`) + `npm run lint` (`eslint .`).
+3. **Unit & Contract Tests:** `npm run test:coverage` (no database credentials required).
+4. **Production Build Validation:** `npm run build` (`next build`).
 
-## 2. Production Deployment & Post-Deploy Smoke Pipeline
-1. **Vercel Git Integration / CLI Deploy:** Builds Next.js app; if `DATABASE_URL` is configured at build time, runs `npm run db:migrate` (`scripts/migrate.ts`). Runtime self-bootstrap (`src/db/bootstrap.ts`) protects against empty-DB cold starts (`ADR-0006`).
-2. **Post-Deploy Smoke Workflow (`.github/workflows/smoke.yml`):**
-   - Wait for Vercel deployment URL readiness.
-   - Verify `GET /api/healthz` -> `200 {"ok": true}`.
-   - Verify `POST /api/pastes` -> `201 {id, url}` -> `GET /api/pastes/:id` -> `200` -> `GET /p/:id` -> `200` -> `GET /api/pastes/nonexistent` -> `404`.
-   - Record release evidence in workflow summary.
+## 2. Production Deployment & Post-Deploy Verification
+1. **Database Migrations (`npm run db:migrate`):** Executed explicitly via `scripts/migrate.ts` against the target Neon database prior to release (not run implicitly inside `next build`). Runtime self-bootstrap (`src/db/bootstrap.ts`) provides an idempotent `pg_advisory_xact_lock` single-transaction fallback against unprovisioned databases (`ADR-0006`).
+2. **Vercel Git Integration:** Builds the Next.js app (`npm run build`) on pushes to `main` using Node.js `22.x`.
+3. **Post-Deploy Smoke Verification:** Verify `GET /api/healthz` -> `200 {"ok":true}`, `POST /api/pastes` -> `201 {id, url}`, `GET /p/:id` -> `200` (non-consuming), `GET /api/pastes/:id` -> `200` then `404`.

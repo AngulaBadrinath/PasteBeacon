@@ -1,6 +1,6 @@
 # Security Model (P0 Implemented Controls)
 
-**Version:** 0.3.0 (Prompt 03)
+**Version:** 0.2.0 (Prompt 03)
 
 ---
 
